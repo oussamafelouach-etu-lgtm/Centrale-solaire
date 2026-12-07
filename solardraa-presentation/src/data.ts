@@ -6,8 +6,8 @@ export const sections = [
   { id: 'methode', label: 'Méthodologie', en: 'Methodology', start: 3 },
   { id: 'materiel', label: 'Matériel et méthodes', en: 'Materials & methods', start: 5 },
   { id: 'experiences', label: 'Expérimentations', en: 'Experiments', start: 9 },
-  { id: 'comparaison', label: 'Comparaison et constats', en: 'Findings', start: 17 },
-  { id: 'conclusion', label: 'Conclusion', en: 'Conclusion', start: 20 }
+  { id: 'comparaison', label: 'Comparaison et constats', en: 'Findings', start: 20 },
+  { id: 'conclusion', label: 'Conclusion', en: 'Conclusion', start: 23 }
 ] as const;
 
 export const slides = [
@@ -19,15 +19,18 @@ export const slides = [
   ['J1 · MLP de prévision', 2],
   ['J2 · CNN et auto-encodeur', 2],
   ['J3 · Transfert et multitâche', 2],
-  ['J4 · RNN, LSTM et GRU', 2],
+  ['J4 · Architecture séquentielle (Tenseurs 3D)', 2],
   ['J1 · Apprentissage et performances', 3],
   ['J1 · Ablation des variables', 3],
   ['J2 · Prévoir avec les images du ciel', 3],
   ['J2 · Détecter les défauts thermiques', 3],
   ['J3 · Transfert de A vers B', 3],
   ['J3 · Multitâche et adaptation caméra', 3],
-  ['J4 · Comparatif récurrent', 3],
-  ['J4 · Longueur de l’historique', 3],
+  ['J4 · Étape 1 : GRU Direct vs MLP Référence', 3],
+  ['J4 · Étape 2 : SimpleRNN vs LSTM vs GRU (~6k params)', 3],
+  ['J4 · Étape 3 : Impact de l’historique L (6h–168h)', 3],
+  ['J4 · Étape 4 : Direct vs Seq2Seq (Transfert B)', 3],
+  ['J4 · Étape 5 : Bilan Test & Cibles Contractuelles', 3],
   ['Comparaison · Synthèse des résultats', 4],
   ['Contrats, arbitrages et coûts', 4],
   ['Constats et rigueur expérimentale', 4],
@@ -78,16 +81,23 @@ export const j3Multi = [
 {lambda:3,cloud:.041673410683870316,occ:.07416380196809769}
 ];
 export const j4Models = [
-{model:'MLP de référence',params:5350,gain:.400,t1:-.233,time:7.5},
-{model:'SimpleRNN(54)',params:6212,gain:.445,t1:.033,time:15.5},
-{model:'LSTM(28)',params:6006,gain:.450,t1:.044,time:27.4},
-{model:'GRU(32) L=24 (comparatif)',params:6054,gain:.464,t1:.110,time:31.1},
-{model:'GRU(32) L=48 (retenu)',params:6054,gain:.449,t1:.086,time:53.1},
-{model:'GRU Enc-Dec L=48',params:7617,gain:.443,t1:.046,time:62.3}
+  { model: 'SimpleRNN', units: 54, params: 6212, t1: 0.095, t6: 0.668, gain: 0.449 },
+  { model: 'LSTM', units: 28, params: 6006, t1: 0.066, t6: 0.677, gain: 0.455 },
+  { model: 'GRU', units: 32, params: 6054, t1: 0.135, t6: 0.676, gain: 0.470 }
 ];
+
 export const j4History = [
-{length:'6 h',hours:6,gain:.472,time:15.1,t1:.118,loss:.00613,val_loss:.00467},
-{length:'24 h',hours:24,gain:.455,time:30.9,t1:.120,loss:.00621,val_loss:.00499},
-{length:'48 h',hours:48,gain:.449,time:53.1,t1:.086,loss:.00630,val_loss:.00506},
-{length:'168 h',hours:168,gain:.449,time:162.2,t1:.094,loss:.00619,val_loss:.00511}
+  { length: '6 heures', hours: 6, gain: 0.472, time: 15.1, t1: 0.118, t3: 0.487, t6: 0.671, loss: 0.00613, val_loss: 0.00467 },
+  { length: '24 heures', hours: 24, gain: 0.455, time: 30.9, t1: 0.120, t3: 0.452, t6: 0.667, loss: 0.00621, val_loss: 0.00499 },
+  { length: '48 heures', hours: 48, gain: 0.449, time: 53.1, t1: 0.086, t3: 0.450, t6: 0.662, loss: 0.00630, val_loss: 0.00506 },
+  { length: '168 heures', hours: 168, gain: 0.449, time: 162.2, t1: 0.094, t3: 0.433, t6: 0.670, loss: 0.00619, val_loss: 0.00511 }
+];
+
+export const j4Seq2Seq = [
+  { site: 'Site A (Validation)', model: 'Direct GRU(48)', t1: 0.086, t6: 0.662, mean: 0.449 },
+  { site: 'Site A (Validation)', model: 'Enc-Dec GRU(48)', t1: 0.046, t6: 0.681, mean: 0.443 },
+  { site: 'Site B (Zero-Shot)', model: 'Direct GRU(48)', t1: -0.042, t6: 0.705, mean: 0.423 },
+  { site: 'Site B (Zero-Shot)', model: 'Enc-Dec GRU(48)', t1: -0.090, t6: 0.708, mean: 0.400 },
+  { site: 'Site B (Fine-Tuned)', model: 'Direct GRU(48)', t1: 0.013, t6: 0.716, mean: 0.443 },
+  { site: 'Site B (Fine-Tuned)', model: 'Enc-Dec GRU(48)', t1: -0.061, t6: 0.712, mean: 0.418 }
 ];

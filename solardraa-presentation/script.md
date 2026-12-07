@@ -197,49 +197,44 @@ Ce slide présente une étude pour savoir quelles variables sont les plus import
 ---
 
 ### slide 12
-Ici, nous montrons comment les photos du ciel aident à mieux prévoir la production.
+Pour le deuxième jalon, les résultats montrent que regarder le ciel avec le CNN aide beaucoup la prévision.
 
-1. **L'apprentissage du CNN (à gauche)** :
-   - Le modèle apprend très vite en 15 étapes (époques).
-   - Il sait reconnaître si le ciel est bleu, s'il y a des nuages, ou si le soleil est caché.
-2. **Comparé à des règles simples (à droite)** :
-   - La règle est meilleure pour la couverture (0,0166 contre 0,0252), mais le CNN est beaucoup plus précis pour l'occultation (0,0388 contre 0,1595).
-3. **Le gain pour la prévision (au centre)** :
-   - En validation, le gain à t+1 passe de **10,63 % à 14,84 %** (soit **+4,21 points**).
-   - Le modèle retenu atteint **16,80 %** sur le test final et dépasse l'objectif de 12 %.
-   - La paire d'images prédit directement l'occultation à t+1 avec une MAE de **0,0675**.
-   - Pour les heures plus lointaines (après 3 heures), l'image du ciel sert moins car les nuages se déplacent vite : c'est la météo normale qui prend le relais.
+1. **L'apprentissage du CNN** :
+   - L'erreur baisse très vite, le modèle apprend rapidement à analyser les photos du ciel.
+2. **Comparaison avec des règles simples** :
+   - Pour la couverture, la règle simple reste meilleure : 0,0166 contre 0,0252.
+   - Pour l'occultation, le CNN est nettement meilleur : 0,0388 contre 0,1595.
+3. **Ce que cela apporte à la prévision** :
+   - En validation, le gain à t+1 progresse de 10,63 % à 14,84 %, soit +4,21 points.
+   - Le modèle enrichi retenu atteint 16,80 % à t+1 sur le test final.
+   - Le CNN sur la paire d'images prédit l'occultation à t+1 avec une MAE de 0,0675.
+4. **Compréhension des images** :
+   - Les deux figures exactes montrent la comparaison CNN/règles et quatre images réelles du test avec leurs prédictions continues.
 
-Les deux figures situées sous les graphiques sont des sorties exactes du notebook : la comparaison CNN/règles et quatre exemples réels du test avec leurs valeurs vraies et leurs prédictions continues.
-
-**Conclusion** : regarder le ciel permet de corriger le retard de la météo sur la première heure, avec une traçabilité directe jusqu'aux sorties du notebook.
+**Conclusion** : ajouter les images du ciel permet surtout d'améliorer la prévision à très court terme (la première heure).
 
 ---
-### Slide 13 – Détection des défauts par Auto-Encodeur (CAE)
 
-Ici, nous utilisons un **Auto-Encodeur Convolutif (CAE)** pour détecter automatiquement les anomalies thermiques des panneaux solaires grâce à la thermographie.
+### slide 13
+Pour le deuxième jalon, nous utilisons un auto-encodeur pour détecter automatiquement les défauts sur les panneaux solaires.
 
-**1. Le principe :**
-- Le modèle apprend à reconstruire des images de panneaux en bon état.
-- Lorsqu'il reçoit une image présentant une anomalie (hotspot, fissure, etc.), il la reconstruit moins correctement.
-- L'erreur de reconstruction permet de détecter les anomalies.
+1. **Comment ça marche ?**
+   - Le modèle apprend la forme normale des panneaux sains.
+   - S'il voit une anomalie, il n'arrive pas bien à la redessiner, et l'écart nous signale un problème.
+2. **Sélection sans fuite du test** :
+   - Trois goulots (16, 32 et 128) et deux scores (MSE et maximum) sont comparés sur un proxy de validation.
+   - Le choix est gelé sur le goulot 32 et l'erreur maximale ; le seuil 0,2442 vient du 95e percentile de la validation saine.
+3. **Les résultats du test final** :
+   - AUC de 0,9859, contre 0,9739 pour la référence maximum moins médiane.
+   - Détection des fissures : 88 %, avec 4,92 % de fausses alertes sur le test.
+   - Hotspots, diodes et sous-modules : 100 % détectés.
+4. **Ce que l'on voit** :
+   - La figure exacte du notebook montre uniquement la détection thermique par type de défaut, au bon endroit dans la présentation.
 
-**2. Sélection sans fuite du test :**
-- Trois goulots (16, 32 et 128) et deux scores (MSE et maximum) sont comparés sur un proxy de validation.
-- Le modèle retenu utilise un goulot de 32 et l'erreur maximale.
-- Le seuil **0,2442** est le 95e percentile des scores de la validation saine.
+**Conclusion** : l'auto-encodeur est un outil automatique très efficace pour surveiller l'état des panneaux sans intervention humaine.
 
-**3. Les résultats sur le test :**
-- AUC de l'auto-encodeur : **0,9859**.
-- AUC de la référence maximum moins médiane : **0,9739**.
-- Détection des fissures : **88 %** ; fausses alertes test : **4,92 %**.
-- Hotspots, diodes et sous-modules : **100 %** détectés.
+---
 
-La figure située en bas est uniquement le panneau thermique exact du notebook ; les résultats CNN/règles ont été replacés sur le slide précédent.
-
-**Conclusion :**
-
-Notre CAE détecte efficacement les anomalies thermiques. Le goulot et le score ont été choisis avant l'ouverture du test, et l'erreur maximale convient aux défauts localisés.
 ### slide 14
 Pour le troisième jalon, nous testons comment le modèle s'adapte au site B avec différentes méthodes.
 
